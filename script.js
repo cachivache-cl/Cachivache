@@ -18,20 +18,23 @@ const CONTACTO = {
    Si dejas fuente vacía ("") la tarjeta sale como "Próximamente".
    ============================================================ */
 const PORTAFOLIO = [
-  // --- Podcast "La Borra" (YouTube): PEGA AQUÍ el link de cada episodio ---
+  // --- 1) Podcast "La Borra" (YouTube - Horizontales) ---
   { cat: "borra", tipo: "youtube", fuente: "https://www.youtube.com/watch?v=tsBb6s-u_Pw", titulo: "La Borra con Benoit de Café Francés", detalle: "Podcast" },
   { cat: "borra", tipo: "youtube", fuente: "https://www.youtube.com/watch?v=nToqz5kxJng", titulo: "La Borra Deportiva — Copa Juan Batalla", detalle: "Especial Deportivo" },
   { cat: "borra", tipo: "youtube", fuente: "https://www.youtube.com/watch?v=ddInpJz81pI", titulo: "La Borra con Amiga Parrillera", detalle: "Podcast" },
   { cat: "borra", tipo: "youtube", fuente: "https://www.youtube.com/watch?v=V-nM66BydnY", titulo: "La Borra con Francis Acuña — Fecunda Fest", detalle: "Podcast" },
 
-  // --- Cobertura de eventos ---
+  // --- 2) Cobertura Deportiva (YouTube - Horizontales) ---
   { cat: "eventos", tipo: "youtube", fuente: "https://www.youtube.com/watch?v=k_4QkAjy_zE", titulo: "Solteros vs Casados 2026 | Estadio Municipal de Los Ángeles", detalle: "Producción deportiva" },
   { cat: "eventos", tipo: "youtube", fuente: "https://www.youtube.com/watch?v=vUJhsTB_apY", titulo: "Solteras vs Casadas 2026 | Estadio Municipal de Los Ángeles", detalle: "Producción deportiva" },
-  { cat: "eventos", tipo: "instagram", fuente: "https://www.instagram.com/reel/DfI21lqgp0-/", titulo: "Palabras de Abuela", detalle: "Cobertura cultural", portada: "assets/portadas/abuela.png" },
 
-  // --- Reels y marcas: links directos de Instagram ---
-  { cat: "reels", tipo: "instagram", fuente: "https://www.instagram.com/reel/DefobslRzoW/", titulo: "Cortometraje — Siste Maria Shawarma", detalle: "Gastronomía", portada: "assets/portadas/siste.png" },
-  { cat: "reels", tipo: "instagram", fuente: "https://www.instagram.com/reel/DganaC6Bim7/", titulo: "Reel para Beats", detalle: "Centro deportivo", portada: "assets/portadas/beat.png", vertical: true }
+  // --- 3) Clips de Podcast, Reels y Eventos (Instagram - todos con vertical: true para que el modal no se corte) ---
+  { cat: "borra", tipo: "instagram", fuente: "https://www.instagram.com/p/DdSNkBcp7nD/", titulo: "Resumen La Borra — Café Francés", detalle: "Clip Podcast", portada: "assets/portadas/benito.jpg", vertical: true },
+  { cat: "borra", tipo: "instagram", fuente: "https://www.instagram.com/p/Dd2WRMyJtjB/", titulo: "Resumen La Borra — De Mi Tierra Pizzas", detalle: "Clip Podcast", portada: "assets/portadas/lili.jpg", vertical: true },
+  { cat: "borra", tipo: "instagram", fuente: "https://www.instagram.com/p/De_922Uq1e2/", titulo: "Resumen La Borra — Siste Maria Shawarma", detalle: "Clip Podcast", portada: "assets/portadas/mario.jpg", vertical: true },
+  { cat: "reels", tipo: "instagram", fuente: "https://www.instagram.com/reel/DganaC6Bim7/", titulo: "Reel para Beats", detalle: "Centro deportivo", portada: "assets/portadas/beat.png", vertical: true },
+  { cat: "reels", tipo: "instagram", fuente: "https://www.instagram.com/reel/DefobslRzoW/", titulo: "Cortometraje — Siste Maria Shawarma", detalle: "Gastronomía", portada: "assets/portadas/siste.png", vertical: true },
+  { cat: "eventos", tipo: "instagram", fuente: "https://www.instagram.com/reel/DfI21lqgp0-/", titulo: "Palabras de Abuela", detalle: "Cobertura cultural", portada: "assets/portadas/abuela.png", vertical: true }
 ];
 
 /* ============================================================
