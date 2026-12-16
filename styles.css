@@ -84,6 +84,12 @@ h3{font-size:1.4rem;margin-bottom:.5rem}
 .card:nth-child(2){transform:rotate(.6deg)}
 .card:nth-child(3){transform:rotate(-.6deg)}
 
+/* Pasos en Cómo trabajamos */
+.pasos{list-style:none;padding:0;margin-top:3rem;display:grid;gap:1.25rem;counter-reset:p}
+.pasos li{counter-increment:p;border-top:3px solid var(--rojo);padding-top:.8rem}
+.pasos li::before{content:counter(p);display:block;font-family:var(--display);font-size:1.8rem;line-height:1.2;color:var(--azul)}
+.pasos b{display:block;font-weight:700}
+
 /* Preguntas frecuentes (FAQ) */
 .faq-list{display:grid;gap:.9rem;max-width:52rem}
 .faq-item{background:#fff;border:2px solid var(--tinta);border-radius:14px;box-shadow:4px 4px 0 var(--tinta);overflow:hidden}
@@ -114,9 +120,18 @@ input[type=text],form>label input,textarea{font:inherit;padding:.7rem .9rem;bord
 .links a.social-btn.sp:hover{background:#1DB954;box-shadow:6px 6px 0 var(--tinta)}
 .links a.social-btn.ig:hover{background:#E1306C;box-shadow:6px 6px 0 var(--tinta)}
 
+/* Botón flotante WhatsApp */
+.wa-float{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:15;display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.1rem;background:var(--rojo);color:#fff;font:700 1rem var(--texto);text-decoration:none;border:2px solid var(--tinta);border-radius:99px;box-shadow:4px 4px 0 var(--tinta);transition:transform .15s,box-shadow .15s}
+.wa-float svg{width:1.3rem;height:1.3rem;fill:currentColor}
+.wa-float:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--tinta)}
+
 /* Pie */
 footer{background:var(--azul);text-align:center;padding:2.5rem 1.25rem;border-top:3px solid var(--tinta)}
 footer img{height:56px;margin:0 auto .6rem}
+.foot-links{display:flex;justify-content:center;gap:1.2rem;margin-top:.6rem}
+.foot-links a{color:var(--tinta);font-weight:500;text-underline-offset:4px}
+.foot-links a:hover{color:var(--rojo)}
+.copy{font-size:.85rem;margin-top:.6rem}
 
 /* Modal */
 dialog{border:3px solid var(--tinta);border-radius:16px;padding:1rem;width:min(92vw,56rem);background:var(--papel);color:var(--tinta);margin:auto}
@@ -127,6 +142,8 @@ dialog[open]{animation:abre .25s ease-out}
 #player{aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden;display:grid;place-items:center;color:#fff;text-align:center}
 #player.v{aspect-ratio:9/16;max-height:72vh;margin-inline:auto}
 #player iframe,#player video{width:100%;height:100%;border:0}
+.mlink{display:inline-block;margin-top:.5rem;font-weight:500;color:var(--tinta);text-underline-offset:4px}
+.mlink[hidden]{display:none}
 #mTitulo{font-family:var(--display);font-size:1.3rem;margin-top:.8rem}
 
 @media(min-width:760px){
@@ -137,6 +154,7 @@ dialog[open]{animation:abre .25s ease-out}
   .hero{padding:6rem 3rem 7rem}
   .sec{padding:6rem 3rem}
   .cards,.cols{grid-template-columns:repeat(3,1fr)}
+  .pasos{grid-template-columns:repeat(4,1fr)}
   .contact{grid-template-columns:1.6fr 1fr}
 }
 
