@@ -29,7 +29,9 @@ const PORTAFOLIO = [
   { cat: "reels", tipo: "instagram", fuente: "https://www.instagram.com/reel/DefobslRzoW/", titulo: "Cortometraje — Siste Maria Shawarma", detalle: "Gastronomía", portada: "assets/portadas/sistemaria.jpg", vertical: true },
 
   // --- Cobertura de eventos ---
-  { cat: "eventos", tipo: "instagram", fuente: "https://www.instagram.com/reel/DfI21lqgp0-/", titulo: "Palabras de Abuela", detalle: "Cobertura cultural", portada: "assets/portadas/palabras-abuela.jpg", vertical: true }
+  { cat: "eventos", tipo: "instagram", fuente: "https://www.instagram.com/reel/DfI21lqgp0-/", titulo: "Palabras de Abuela", detalle: "Cobertura cultural", portada: "assets/portadas/palabras-abuela.jpg", vertical: true },
+  { cat: "eventos", tipo: "youtube", fuente: "https://www.youtube.com/watch?v=k_4QkAjy_zE", titulo: "Solteros vs Casados 2026 | Estadio Municipal de Los Ángeles", detalle: "Producción deportiva" },
+  { cat: "eventos", tipo: "youtube", fuente: "https://www.youtube.com/watch?v=vUJhsTB_apY", titulo: "Solteras vs Casadas 2026 | Estadio Municipal de Los Ángeles", detalle: "Producción deportiva" }
 ];
 
 /* ============================================================
