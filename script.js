@@ -35,7 +35,6 @@ function igEmbed(u) {
   return m ? `https://www.instagram.com/p/${m[1]}/embed/` : null;
 }
 
-// Renderizar tarjetas del portafolio
 function dibujar() {
   const grid = $("#grid");
   if (!grid) return;
@@ -59,7 +58,6 @@ function dibujar() {
   });
 }
 
-// Abrir modal reproductor
 function abrir(i) {
   const w = PORTAFOLIO[i];
   if (!w) return;
@@ -89,7 +87,10 @@ function abrir(i) {
   modal.showModal();
 }
 
-// Cerrar modal y detener reproducción
+// Dibujar portafolio de inmediato
+dibujar();
+
+// Modal
 const modal = $("#modal");
 if (modal) {
   const cerrarModal = () => {
@@ -105,7 +106,7 @@ if (modal) {
   });
 }
 
-// Filtros por categoría
+// Filtros
 document.querySelectorAll(".filters .chip").forEach(chip => {
   chip.addEventListener("click", () => {
     document.querySelectorAll(".filters .chip").forEach(c => c.classList.remove("on"));
@@ -117,7 +118,7 @@ document.querySelectorAll(".filters .chip").forEach(chip => {
   });
 });
 
-// Menú móvil y sombra en barra al bajar
+// Menú móvil y sombra barra
 const burger = $("#burger");
 const menu = $("#menu");
 if (burger && menu) {
@@ -138,7 +139,7 @@ window.addEventListener("scroll", () => {
   if (nav) nav.classList.toggle("sombra", window.scrollY > 12);
 }, { passive: true });
 
-// Formulario de cotización (WhatsApp y copiar para Instagram)
+// Formulario de cotización
 const form = $("#form");
 if (form) {
   const armarMensaje = () => {
@@ -174,7 +175,7 @@ if (form) {
   }
 }
 
-// Animación suave de aparición al hacer scroll
+// Animación scroll
 const io = new IntersectionObserver(entries => {
   entries.forEach(en => {
     if (en.isIntersecting) {
@@ -189,12 +190,10 @@ document.querySelectorAll(".sec, .marcas-section").forEach(el => {
   io.observe(el);
 });
 
-// Enlaces dinámicos de WhatsApp y año actual en el pie
+// Enlaces dinámicos WhatsApp y año
 document.querySelectorAll("a.wa").forEach(a => {
-  a.href = `https://wa.me/${CONTACTO.whatsapp}?text=${encodeURIComponent(a.dataset.msg)}`;
+  a.href = `https://wa.me/${CONTACTO.whatsapp}?text=${encodeURIComponent(a.dataset.msg || "")}`;
 });
 
 const elAnio = $("#anio");
 if (elAnio) elAnio.textContent = new Date().getFullYear();
-
-dibujar();
