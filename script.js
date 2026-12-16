@@ -24,12 +24,12 @@ const PORTAFOLIO = [
   { cat: "borra", tipo: "youtube", fuente: "https://www.youtube.com/watch?v=ddInpJz81pI", titulo: "La Borra con Amiga Parrillera", detalle: "Podcast" },
   { cat: "borra", tipo: "youtube", fuente: "https://www.youtube.com/watch?v=V-nM66BydnY", titulo: "La Borra con Francis Acuña — Fecunda Fest", detalle: "Podcast" },
 
-  // --- Reels y marcas: archivos .mp4 en assets/videos/ o links de Instagram ---
-  { cat: "reels", tipo: "local", fuente: "", titulo: "Reel para Beats", detalle: "Centro deportivo", vertical: true },
-  // { cat: "reels", tipo: "instagram", fuente: "https://www.instagram.com/reel/XXXX/", titulo: "Nombre del reel", detalle: "Marca", vertical: true },
+  // --- Reels y marcas: links directos de Instagram ---
+  { cat: "reels", tipo: "instagram", fuente: "https://www.instagram.com/reel/DganaC6Bim7/", titulo: "Reel para Beats", detalle: "Centro deportivo", portada: "assets/portadas/beats.jpg", vertical: true },
+  { cat: "reels", tipo: "instagram", fuente: "https://www.instagram.com/reel/DefobslRzoW/", titulo: "Cortometraje — Siste Maria Shawarma", detalle: "Gastronomía", portada: "assets/portadas/sistemaria.jpg", vertical: true },
 
   // --- Cobertura de eventos ---
-  { cat: "eventos", tipo: "local", fuente: "", titulo: "Palabras de Abuela", detalle: "Cobertura cultural", vertical: true }
+  { cat: "eventos", tipo: "instagram", fuente: "https://www.instagram.com/reel/DfI21lqgp0-/", titulo: "Palabras de Abuela", detalle: "Cobertura cultural", portada: "assets/portadas/palabras-abuela.jpg", vertical: true }
 ];
 
 /* ============================================================
