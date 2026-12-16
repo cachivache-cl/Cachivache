@@ -2,7 +2,7 @@
    1) CONTACTO — cambia estos datos
    ============================================================ */
 const CONTACTO = {
-  whatsapp: "56900000000",       // PEGA AQUÍ tu número con código de país, sin + ni espacios (Chile: 569XXXXXXXX)
+  whatsapp: "56972716873",       // PEGA AQUÍ tu número con código de país, sin + ni espacios (Chile: 569XXXXXXXX)
   instagram: "canalcachivache"   // usuario de Instagram, sin @
 };
 
