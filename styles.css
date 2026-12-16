@@ -72,16 +72,26 @@ h3{font-size:1.4rem;margin-bottom:.5rem}
 .work .soon{position:absolute;top:.6rem;left:.6rem;background:var(--papel);border:2px solid var(--tinta);border-radius:99px;padding:0 .6rem;font-size:.8rem}
 
 /* Franja de marcas y proyectos */
-.marcas-section{max-width:72rem;margin:0 auto 4rem;padding:0 1.25rem;text-align:center}
+.marcas-section{max-width:72rem;margin:0 auto 4.5rem;padding:0 1.25rem;text-align:center}
 .marcas-label{font-weight:700;font-size:.9rem;text-transform:uppercase;letter-spacing:.04em;color:#44537a;margin-bottom:1.1rem}
 .marcas-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem}
 .marcas-strip span{background:#fff;border:2px solid var(--tinta);border-radius:99px;padding:.45rem 1.05rem;font-weight:700;font-size:.92rem;box-shadow:3px 3px 0 var(--tinta);transition:transform .15s,box-shadow .15s}
 .marcas-strip span:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--rojo)}
 
 /* Servicios */
-.card{background:var(--papel);border:2px solid var(--tinta);border-radius:14px;padding:1.5rem;box-shadow:5px 5px 0 var(--tinta)}
+.card{display:flex;flex-direction:column;justify-content:space-between;gap:1.25rem;background:var(--papel);border:2px solid var(--tinta);border-radius:14px;padding:1.5rem;box-shadow:5px 5px 0 var(--tinta)}
+.card .btn{align-self:flex-start}
 .card:nth-child(2){transform:rotate(.6deg)}
 .card:nth-child(3){transform:rotate(-.6deg)}
+
+/* Preguntas frecuentes (FAQ) */
+.faq-list{display:grid;gap:.9rem;max-width:52rem}
+.faq-item{background:#fff;border:2px solid var(--tinta);border-radius:14px;box-shadow:4px 4px 0 var(--tinta);overflow:hidden}
+.faq-item summary{list-style:none;cursor:pointer;padding:1rem 1.25rem;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--rojo);flex-shrink:0}
+.faq-item[open] summary::after{content:"−"}
+.faq-item p{padding:0 1.25rem 1.1rem;color:#2b3b5e;border-top:1px solid var(--azul-claro);padding-top:.85rem}
 
 /* Contacto */
 .contact{display:grid;gap:2.5rem}
