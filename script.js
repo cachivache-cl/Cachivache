@@ -19,10 +19,10 @@ const CONTACTO = {
    ============================================================ */
 const PORTAFOLIO = [
   // --- Podcast "La Borra" (YouTube): PEGA AQUÍ el link de cada episodio ---
-  { cat: "borra", tipo: "youtube", fuente: "", titulo: "La Borra con Moksha Kombucha", detalle: "Podcast" },
-  { cat: "borra", tipo: "youtube", fuente: "", titulo: "La Borra con Siste Maria Shawarma", detalle: "Podcast" },
-  { cat: "borra", tipo: "youtube", fuente: "", titulo: "La Borra con Benoit de Café Francés", detalle: "Podcast" },
-  { cat: "borra", tipo: "youtube", fuente: "", titulo: "La Borra con Francis Acuña", detalle: "Podcast" },
+  { cat: "borra", tipo: "youtube", fuente: "https://www.youtube.com/watch?v=tsBb6s-u_Pw", titulo: "La Borra con Benoit de Café Francés", detalle: "Podcast" },
+  { cat: "borra", tipo: "youtube", fuente: "https://www.youtube.com/watch?v=nToqz5kxJng", titulo: "La Borra Deportiva — Copa Juan Batalla", detalle: "Especial Deportivo" },
+  { cat: "borra", tipo: "youtube", fuente: "https://www.youtube.com/watch?v=ddInpJz81pI", titulo: "La Borra con Amiga Parrillera", detalle: "Podcast" },
+  { cat: "borra", tipo: "youtube", fuente: "https://www.youtube.com/watch?v=V-nM66BydnY", titulo: "La Borra con Francis Acuña — Fecunda Fest", detalle: "Podcast" },
 
   // --- Reels y marcas: archivos .mp4 en assets/videos/ o links de Instagram ---
   { cat: "reels", tipo: "local", fuente: "", titulo: "Reel para Beats", detalle: "Centro deportivo", vertical: true },
