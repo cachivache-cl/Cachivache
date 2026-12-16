@@ -1,0 +1,125 @@
+/* ============================================================
+   1) CONTACTO — cambia estos datos
+   ============================================================ */
+const CONTACTO = {
+  whatsapp: "56900000000",       // PEGA AQUÍ tu número con código de país, sin + ni espacios (Chile: 569XXXXXXXX)
+  instagram: "canalcachivache"   // usuario de Instagram, sin @
+};
+
+/* ============================================================
+   2) PORTAFOLIO — cada trabajo es un bloque { ... }
+   cat:     "borra" | "reels" | "eventos"
+   tipo:    "youtube" | "instagram" | "local"
+   fuente:  YouTube    → pega el link completo o solo el ID (ej: "dQw4w9WgXcQ")
+            Instagram  → pega el link del reel (ej: "https://www.instagram.com/reel/XXXX/")
+            Local      → ruta del .mp4 que subiste al repositorio (ej: "assets/videos/beats.mp4")
+   portada: (opcional, solo para "local" e "instagram") imagen para la tarjeta, ej: "assets/portadas/beats.jpg"
+   vertical: true si el video es vertical (reels)
+   Si dejas fuente vacía ("") la tarjeta sale como "Próximamente".
+   ============================================================ */
+const PORTAFOLIO = [
+  // --- Podcast "La Borra" (YouTube): PEGA AQUÍ el link de cada episodio ---
+  { cat: "borra", tipo: "youtube", fuente: "", titulo: "La Borra con Moksha Kombucha", detalle: "Podcast" },
+  { cat: "borra", tipo: "youtube", fuente: "", titulo: "La Borra con Siste Maria Shawarma", detalle: "Podcast" },
+  { cat: "borra", tipo: "youtube", fuente: "", titulo: "La Borra con Benoit de Café Francés", detalle: "Podcast" },
+  { cat: "borra", tipo: "youtube", fuente: "", titulo: "La Borra con Francis Acuña", detalle: "Podcast" },
+
+  // --- Reels y marcas: archivos .mp4 en assets/videos/ o links de Instagram ---
+  { cat: "reels", tipo: "local", fuente: "", titulo: "Reel para Beats", detalle: "Centro deportivo", vertical: true },
+  // { cat: "reels", tipo: "instagram", fuente: "https://www.instagram.com/reel/XXXX/", titulo: "Nombre del reel", detalle: "Marca", vertical: true },
+
+  // --- Cobertura de eventos ---
+  { cat: "eventos", tipo: "local", fuente: "", titulo: "Palabras de Abuela", detalle: "Cobertura cultural", vertical: true }
+];
+
+/* ============================================================
+   Desde aquí no necesitas tocar nada
+   ============================================================ */
+const $ = (s, el = document) => el.querySelector(s);
+const grid = $("#grid"), modal = $("#modal"), player = $("#player");
+
+function ytId(s) {
+  const m = String(s).match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);
+  return m ? m[1] : (/^[\w-]{11}$/.test(s) ? s : "");
+}
+function igEmbed(url) { return url.split("?")[0].replace(/\/?$/, "/") + "embed"; }
+
+function portada(w) {
+  if (w.portada) return `style="background-image:url('${w.portada}')"`;
+  if (w.tipo === "youtube" && ytId(w.fuente)) return `style="background-image:url('https://img.youtube.com/vi/${ytId(w.fuente)}/hqdefault.jpg')"`;
+  return "";
+}
+
+function dibujar() {
+  grid.innerHTML = PORTAFOLIO.map((w, i) => {
+    const sinVideo = !w.fuente;
+    const video = w.tipo === "local" && w.fuente && !w.portada ? `<video src="${w.fuente}#t=0.5" preload="metadata" muted playsinline></video>` : "";
+    return `<button class="work rev ${w.vertical ? "v" : ""}" data-cat="${w.cat}" data-i="${i}">
+      <span class="thumb" ${portada(w)}>${video}
+        ${sinVideo ? '<span class="soon">Próximamente</span>' : ""}
+        <span class="play" aria-hidden="true">▶</span></span>
+      <b>${w.titulo}</b><small>${w.detalle || ""}</small></button>`;
+  }).join("");
+  observar();
+}
+
+function abrir(i) {
+  const w = PORTAFOLIO[i];
+  player.className = w.vertical ? "v" : "";
+  $("#mTitulo").textContent = w.titulo;
+  if (!w.fuente) player.innerHTML = "<p>Este video llega pronto.</p>";
+  else if (w.tipo === "youtube") player.innerHTML = `<iframe src="https://www.youtube.com/embed/${ytId(w.fuente)}?autoplay=1&rel=0" title="${w.titulo}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+  else if (w.tipo === "instagram") player.innerHTML = `<iframe src="${igEmbed(w.fuente)}" title="${w.titulo}" allowfullscreen></iframe>`;
+  else player.innerHTML = `<video src="${w.fuente}" controls autoplay playsinline></video>`;
+  modal.showModal();
+}
+function cerrar() { modal.close(); }
+modal.addEventListener("close", () => { player.innerHTML = ""; }); // detiene el video
+modal.addEventListener("click", e => { if (e.target === modal) cerrar(); });
+$("#cerrar").addEventListener("click", cerrar);
+grid.addEventListener("click", e => { const b = e.target.closest(".work"); if (b) abrir(b.dataset.i); });
+
+// Filtros
+document.querySelectorAll(".filters .chip").forEach(btn => btn.addEventListener("click", () => {
+  document.querySelectorAll(".filters .chip").forEach(b => b.classList.toggle("on", b === btn));
+  const f = btn.dataset.f;
+  grid.querySelectorAll(".work").forEach(c => c.classList.toggle("out", f !== "todos" && c.dataset.cat !== f));
+}));
+
+// Menú móvil y sombra de la barra
+const menu = $("#menu"), burger = $("#burger");
+burger.addEventListener("click", () => burger.setAttribute("aria-expanded", menu.classList.toggle("open")));
+menu.addEventListener("click", e => { if (e.target.tagName === "A") { menu.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); } });
+addEventListener("scroll", () => $("#nav").classList.toggle("sombra", scrollY > 10), { passive: true });
+
+// Aparecer al hacer scroll
+const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+}), { threshold: .15 }) : null;
+function observar() { document.querySelectorAll(".rev:not(.in),.cols>div,.sec>h2").forEach(el => { el.classList.add("rev"); io ? io.observe(el) : el.classList.add("in"); }); }
+
+// Cotizador
+function mensaje() {
+  const servicio = document.querySelector('input[name="servicio"]:checked').value;
+  const nombre = $("#nombre").value.trim(), idea = $("#idea").value.trim();
+  return `Hola, soy ${nombre} y quiero cotizar ${servicio}.` + (idea ? `\n\nIdea: ${idea}` : "") + "\n\n(Mensaje enviado desde la web de Cachivache Producciones)";
+}
+const status = t => { $("#status").textContent = t; };
+function validar() {
+  if ($("#nombre").value.trim()) return true;
+  status("Escribe tu nombre o el de tu marca para continuar."); $("#nombre").focus(); return false;
+}
+$("#form").addEventListener("submit", e => {
+  e.preventDefault(); if (!validar()) return;
+  open(`https://wa.me/${CONTACTO.whatsapp}?text=${encodeURIComponent(mensaje())}`, "_blank", "noopener");
+  status("Abrimos WhatsApp con tu mensaje listo.");
+});
+$("#copiar").addEventListener("click", async () => {
+  if (!validar()) return;
+  try { await navigator.clipboard.writeText(mensaje()); status("Mensaje copiado. Pégalo en nuestro DM de Instagram."); }
+  catch { status("No pudimos copiar. Selecciona el texto y cópialo a mano."); }
+  open(`https://ig.me/m/${CONTACTO.instagram}`, "_blank", "noopener");
+});
+
+dibujar();
+observar();
