@@ -71,6 +71,13 @@ h3{font-size:1.4rem;margin-bottom:.5rem}
 .work small{padding:0 1rem 1rem;color:#44537a}
 .work .soon{position:absolute;top:.6rem;left:.6rem;background:var(--papel);border:2px solid var(--tinta);border-radius:99px;padding:0 .6rem;font-size:.8rem}
 
+/* Franja de marcas y proyectos */
+.marcas-section{max-width:72rem;margin:0 auto 4rem;padding:0 1.25rem;text-align:center}
+.marcas-label{font-weight:700;font-size:.9rem;text-transform:uppercase;letter-spacing:.04em;color:#44537a;margin-bottom:1.1rem}
+.marcas-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem}
+.marcas-strip span{background:#fff;border:2px solid var(--tinta);border-radius:99px;padding:.45rem 1.05rem;font-weight:700;font-size:.92rem;box-shadow:3px 3px 0 var(--tinta);transition:transform .15s,box-shadow .15s}
+.marcas-strip span:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--rojo)}
+
 /* Servicios */
 .card{background:var(--papel);border:2px solid var(--tinta);border-radius:14px;padding:1.5rem;box-shadow:5px 5px 0 var(--tinta)}
 .card:nth-child(2){transform:rotate(.6deg)}
@@ -87,8 +94,15 @@ form>label{display:grid;gap:.3rem;font-weight:500}
 input[type=text],form>label input,textarea{font:inherit;padding:.7rem .9rem;border:2px solid var(--tinta);border-radius:10px;background:#fff;color:var(--tinta)}
 .status{min-height:1.5rem;font-weight:500}
 .links{display:grid;align-content:start;gap:.7rem}
-.links a{color:var(--tinta);font-weight:500;text-decoration-thickness:2px;text-underline-offset:4px}
-.links a:hover{color:var(--rojo)}
+
+/* Botones redes sociales con ícono */
+.social-links{display:flex;flex-direction:column;gap:.8rem;margin-top:.5rem}
+.links a.social-btn{display:inline-flex;align-items:center;gap:.65rem;padding:.65rem 1.1rem;background:#fff;color:var(--tinta);text-decoration:none;font-weight:700;border:2px solid var(--tinta);border-radius:12px;box-shadow:4px 4px 0 var(--tinta);transition:transform .15s,box-shadow .15s,background .15s,color .15s}
+.links a.social-btn svg{width:1.3rem;height:1.3rem;fill:currentColor;flex-shrink:0}
+.links a.social-btn:hover{transform:translate(-2px,-2px);color:#fff}
+.links a.social-btn.yt:hover{background:#FF0000;box-shadow:6px 6px 0 var(--tinta)}
+.links a.social-btn.sp:hover{background:#1DB954;box-shadow:6px 6px 0 var(--tinta)}
+.links a.social-btn.ig:hover{background:#E1306C;box-shadow:6px 6px 0 var(--tinta)}
 
 /* Pie */
 footer{background:var(--azul);text-align:center;padding:2.5rem 1.25rem;border-top:3px solid var(--tinta)}
