@@ -142,6 +142,8 @@ dialog[open]{animation:abre .25s ease-out}
 #player{aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden;display:grid;place-items:center;color:#fff;text-align:center}
 #player.v{aspect-ratio:9/16;max-height:72vh;margin-inline:auto}
 #player iframe,#player video{width:100%;height:100%;border:0}
+#player.ig{aspect-ratio:auto;max-width:540px;max-height:78vh;margin-inline:auto;overflow:auto;display:block;background:#fff}
+#player.ig iframe{height:640px;display:block}
 .mlink{display:inline-block;margin-top:.5rem;font-weight:500;color:var(--tinta);text-underline-offset:4px}
 .mlink[hidden]{display:none}
 #mTitulo{font-family:var(--display);font-size:1.3rem;margin-top:.8rem}
