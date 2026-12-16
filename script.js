@@ -29,9 +29,9 @@ const PORTAFOLIO = [
   { cat: "eventos", tipo: "youtube", fuente: "https://www.youtube.com/watch?v=vUJhsTB_apY", titulo: "Solteras vs Casadas 2026 | Estadio Municipal de Los Ángeles", detalle: "Producción deportiva" },
 
   // --- 3) Clips de Podcast, Reels y Eventos (Instagram - todos con vertical: true para que el modal no se corte) ---
-  { cat: "borra", tipo: "instagram", fuente: "https://www.instagram.com/p/DdSNkBcp7nD/", titulo: "Resumen La Borra — Café Francés", detalle: "Clip Podcast", portada: "assets/portadas/benito.png", vertical: true },
-  { cat: "borra", tipo: "instagram", fuente: "https://www.instagram.com/p/Dd2WRMyJtjB/", titulo: "Resumen La Borra — De Mi Tierra Pizzas", detalle: "Clip Podcast", portada: "assets/portadas/lili.png", vertical: true },
-  { cat: "borra", tipo: "instagram", fuente: "https://www.instagram.com/p/De_922Uq1e2/", titulo: "Resumen La Borra — Siste Maria Shawarma", detalle: "Clip Podcast", portada: "assets/portadas/mario.png", vertical: true },
+  { cat: "reels", tipo: "instagram", fuente: "https://www.instagram.com/p/DdSNkBcp7nD/", titulo: "Resumen La Borra — Café Francés", detalle: "Clip Podcast", portada: "assets/portadas/benito.png", vertical: true },
+  { cat: "reels", tipo: "instagram", fuente: "https://www.instagram.com/p/Dd2WRMyJtjB/", titulo: "Resumen La Borra — De Mi Tierra Pizzas", detalle: "Clip Podcast", portada: "assets/portadas/lili.png", vertical: true },
+  { cat: "reels", tipo: "instagram", fuente: "https://www.instagram.com/p/De_922Uq1e2/", titulo: "Resumen La Borra — Siste Maria Shawarma", detalle: "Clip Podcast", portada: "assets/portadas/mario.png", vertical: true },
   { cat: "reels", tipo: "instagram", fuente: "https://www.instagram.com/reel/DganaC6Bim7/", titulo: "Reel para Beats", detalle: "Centro deportivo", portada: "assets/portadas/beat.png", vertical: true },
   { cat: "reels", tipo: "instagram", fuente: "https://www.instagram.com/reel/DefobslRzoW/", titulo: "Cortometraje — Siste Maria Shawarma", detalle: "Gastronomía", portada: "assets/portadas/siste.png", vertical: true },
   { cat: "eventos", tipo: "instagram", fuente: "https://www.instagram.com/reel/DfI21lqgp0-/", titulo: "Palabras de Abuela", detalle: "Cobertura cultural", portada: "assets/portadas/abuela.png", vertical: true }
