@@ -64,7 +64,7 @@ function abrir(i) {
 
   const player = $("#player");
   const modal = $("#modal");
-  player.className = w.vertical ? "v" : "";
+  player.className = w.tipo === "instagram" ? "ig" : (w.vertical ? "v" : "");
 
   if (w.tipo === "youtube") {
     const id = ytId(w.fuente);
@@ -197,3 +197,13 @@ document.querySelectorAll("a.wa").forEach(a => {
 
 const elAnio = $("#anio");
 if (elAnio) elAnio.textContent = new Date().getFullYear();
+
+// Instagram informa la altura real de su embed; ajustamos el iframe a ese alto
+addEventListener("message", e => {
+  const f = document.querySelector("#player iframe");
+  if (!f || e.source !== f.contentWindow) return;
+  try {
+    const d = typeof e.data === "string" ? JSON.parse(e.data) : e.data;
+    if (d && d.type === "MEASURE" && d.details && d.details.height) f.style.height = d.details.height + "px";
+  } catch {}
+});
